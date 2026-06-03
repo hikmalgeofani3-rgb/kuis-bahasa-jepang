@@ -1,0 +1,114 @@
+import random
+
+nama = input("Masukkan nama Anda: ")
+
+# 30 Soal Hiragana
+hiragana = {
+    "あ": "a",
+    "い": "i",
+    "う": "u",
+    "え": "e",
+    "お": "o",
+    "か": "ka",
+    "き": "ki",
+    "く": "ku",
+    "け": "ke",
+    "こ": "ko",
+    "さ": "sa",
+    "し": "shi",
+    "す": "su",
+    "せ": "se",
+    "そ": "so",
+    "た": "ta",
+    "ち": "chi",
+    "つ": "tsu",
+    "て": "te",
+    "と": "to",
+    "な": "na",
+    "に": "ni",
+    "ぬ": "nu",
+    "ね": "ne",
+    "の": "no",
+    "は": "ha",
+    "ひ": "hi",
+    "ふ": "fu",
+    "へ": "he",
+    "ほ": "ho"
+}
+
+# 5 Soal Esai
+esai = [
+    ("Apa itu hiragana?", "Salah satu sistem tulisan Jepang."),
+    ("Mengapa hiragana penting dipelajari?", "Dasar membaca bahasa Jepang."),
+    ("Apa perbedaan hiragana dan katakana?", "Hiragana untuk kata umum, katakana untuk kata serapan."),
+    ("Berapa jumlah huruf hiragana dasar?", "46 huruf dasar."),
+    ("Mengapa Anda ingin belajar bahasa Jepang?", "Jawaban bebas.")
+]
+
+# Acak soal
+soal = list(hiragana.items())
+random.shuffle(soal)
+
+skor = 0
+total = len(soal)
+
+print("\n🎌 === KUIS HIRAGANA JEPANG === 🎌\n")
+
+for huruf, jawaban in soal:
+    user = input(f"Apa bacaan '{huruf}'? ").strip().lower()
+
+    if user == jawaban:
+        print("🎉 ✅ Benar!\n")
+        skor += 1
+    else:
+        print(f"😢 ❌ Salah! Jawaban yang benar: {jawaban}\n")
+
+# Esai
+print("\n📝 === ESAI ===")
+
+for no, (pertanyaan, contoh) in enumerate(esai, start=1):
+    print(f"\nEsai {no}")
+    print(pertanyaan)
+
+    input("Jawaban Anda: ")
+
+    print(f"💡 Contoh jawaban: {contoh}")
+
+# Hasil
+nilai = (skor / total) * 100
+
+benar = skor
+salah = total - skor
+
+if nilai >= 90:
+    rank = "🥇 S"
+elif nilai >= 80:
+    rank = "🥈 A"
+elif nilai >= 70:
+    rank = "🥉 B"
+else:
+    rank = "📚 C"
+
+print("\n" + "=" * 40)
+print("📊 HASIL UJIAN")
+print("=" * 40)
+print(f"Nama   : {nama}")
+print(f"Benar  : {benar}")
+print(f"Salah  : {salah}")
+print(f"Skor   : {skor}/{total}")
+print(f"Nilai  : {nilai:.2f}")
+print(f"Rank   : {rank}")
+print("=" * 40)
+
+if nilai >= 75:
+    print("""
+╔══════════════════════════════╗
+║     🏆 SERTIFIKAT LULUS 🏆    ║
+╚══════════════════════════════╝
+""")
+    print(f"Nama   : {nama}")
+    print("Status : LULUS")
+    print(f"Nilai  : {nilai:.2f}")
+    print(f"Rank   : {rank}")
+else:
+    print("\n📚 Belum lulus. Tetap semangat belajar hiragana!")
